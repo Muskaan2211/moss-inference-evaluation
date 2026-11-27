@@ -1,0 +1,231 @@
+{
+  "baseline": {
+    "http_200_count": 7,
+    "p50_ms": 179.55,
+    "p95_ms_nearest_rank": 738.8,
+    "ttft_p50_ms": null
+  },
+  "stream": {
+    "http_200_count": 7,
+    "p50_ms": 288.21,
+    "p95_ms_nearest_rank": 514.59,
+    "ttft_p50_ms": 285.15
+  },
+  "terminal_tasks": [
+    {
+      "case": "basic_poll",
+      "status": "completed",
+      "result": {
+        "output": {
+          "heading": "Example Domain"
+        },
+        "output_text": "{\"heading\":\"Example Domain\"}"
+      },
+      "verification": {
+        "method": "output_schema",
+        "passed": true
+      },
+      "usage": {
+        "cost": {
+          "model_usd": 0.00498,
+          "total_usd": 0.005313,
+          "browser_usd": 0.0003333333333333333,
+          "traffic_usd": null
+        },
+        "steps": 4,
+        "cost_usd": 0.00498,
+        "model_calls": 5,
+        "input_tokens": 25857,
+        "output_tokens": 645,
+        "browser_minutes": 0.33,
+        "browser_seconds": 20,
+        "browser_traffic_mb": null,
+        "cached_input_tokens": 15458
+      },
+      "error": null
+    },
+    {
+      "case": "failure_poll",
+      "status": "completed",
+      "result": {
+        "output": null,
+        "output_text": "The starting URL was unreachable. The browser reported `ERR_SOCKS_CONNECTION_FAILED`; no site content loaded."
+      },
+      "verification": {
+        "method": "agent_reported",
+        "passed": null
+      },
+      "usage": {
+        "cost": {
+          "model_usd": 0.005208,
+          "total_usd": 0.005541,
+          "browser_usd": 0.0003333333333333333,
+          "traffic_usd": null
+        },
+        "steps": 2,
+        "cost_usd": 0.005208,
+        "model_calls": 3,
+        "input_tokens": 13226,
+        "output_tokens": 523,
+        "browser_minutes": 0.32,
+        "browser_seconds": 19,
+        "browser_traffic_mb": null,
+        "cached_input_tokens": 4018
+      },
+      "error": null
+    },
+    {
+      "case": "budget_poll",
+      "status": "completed",
+      "result": {
+        "output": null,
+        "output_text": "At `https://example.com`, the page title was **Example Domain**. I didn\u2019t find a visible heading element; the page showed text explaining that the domain is reserved for documentation examples, followed by a **Learn more** link.\n\nI followed **Learn more** to `https://www.iana.org/help/example-domains`. The IANA page loaded with the heading **Example Domains** and explained that domains such as `example.com` are maintained for documentation and are not available for registration or transfer."
+      },
+      "verification": {
+        "method": "agent_reported",
+        "passed": null
+      },
+      "usage": {
+        "cost": {
+          "model_usd": 0.006449,
+          "total_usd": 0.006782,
+          "browser_usd": 0.0003333333333333333,
+          "traffic_usd": null
+        },
+        "steps": 3,
+        "cost_usd": 0.006449,
+        "model_calls": 4,
+        "input_tokens": 19498,
+        "output_tokens": 969,
+        "browser_minutes": 0.39,
+        "browser_seconds": 23,
+        "browser_traffic_mb": null,
+        "cached_input_tokens": 9362
+      },
+      "error": null
+    },
+    {
+      "case": "cancel_poll",
+      "status": "cancelled",
+      "result": null,
+      "verification": null,
+      "usage": {
+        "cost": {
+          "model_usd": 0.0,
+          "total_usd": 0.000333,
+          "browser_usd": 0.0003333333333333333,
+          "traffic_usd": null
+        },
+        "steps": 0,
+        "cost_usd": 0.0,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "browser_minutes": 0.04,
+        "browser_seconds": 2,
+        "browser_traffic_mb": null,
+        "cached_input_tokens": 0
+      },
+      "error": null
+    }
+  ],
+  "http_errors": [
+    {
+      "case": "unknown_model",
+      "status": 400,
+      "response": {
+        "error": {
+          "message": "Unknown model nonexistent-evaluation-model. Send model moss/fastlane-1, or a vendor model name with your own key in X-Moss-Provider-Key.",
+          "type": "invalid_request_error",
+          "code": "model_not_found",
+          "request_id": "c63a6949c15a46c18eef59cee6c15047"
+        }
+      }
+    },
+    {
+      "case": "unsupported_parameter",
+      "status": 400,
+      "response": {
+        "error": {
+          "message": "previous_response_id is not supported. Send the whole conversation in input.",
+          "type": "invalid_request_error",
+          "code": "unsupported_parameter",
+          "request_id": "1ae1d811cc664f2ca0f42179f0f019c4"
+        }
+      }
+    },
+    {
+      "case": "unknown_model",
+      "status": 400,
+      "response": {
+        "error": {
+          "message": "Unknown model nonexistent-evaluation-model. Send model moss/fastlane-1, or a vendor model name with your own key in X-Moss-Provider-Key.",
+          "type": "invalid_request_error",
+          "code": "model_not_found",
+          "request_id": "6a40541756c14e29a56341f1a3b01d0e"
+        }
+      }
+    },
+    {
+      "case": "unsupported_parameter",
+      "status": 400,
+      "response": {
+        "error": {
+          "message": "previous_response_id is not supported. Send the whole conversation in input.",
+          "type": "invalid_request_error",
+          "code": "unsupported_parameter",
+          "request_id": "84ff38aa55114782b6da4b92f8a7d442"
+        }
+      }
+    },
+    {
+      "case": "invalid_environment",
+      "status": 400,
+      "response": {
+        "error": {
+          "message": "environment must be {\"type\": \"browser\"}; v0 runs browser tasks only",
+          "type": "invalid_request_error",
+          "code": "invalid_request_error",
+          "request_id": "81cd1c575b384440bb6e8898f1f80394"
+        }
+      }
+    },
+    {
+      "case": "basic_conflict",
+      "status": 422,
+      "response": {
+        "error": {
+          "message": "This Idempotency-Key was sent with another body. Send a new key for a new task",
+          "type": "invalid_request_error",
+          "code": "idempotency_key_reused",
+          "request_id": "bdb05e4d9913474891731413e02a05f0"
+        }
+      }
+    },
+    {
+      "case": "unknown_model",
+      "status": 400,
+      "response": {
+        "error": {
+          "message": "Unknown model nonexistent-evaluation-model. Send model moss/fastlane-1, or a vendor model name with your own key in X-Moss-Provider-Key.",
+          "type": "invalid_request_error",
+          "code": "model_not_found",
+          "request_id": "9ce92147e3854cd98f448d8d286044bc"
+        }
+      }
+    },
+    {
+      "case": "unsupported_parameter",
+      "status": 400,
+      "response": {
+        "error": {
+          "message": "previous_response_id is not supported. Send the whole conversation in input.",
+          "type": "invalid_request_error",
+          "code": "unsupported_parameter",
+          "request_id": "17b5f64ccb284daea6636e2183ae132d"
+        }
+      }
+    }
+  ],
+  "note": "HTTP success is not correctness. Inspect answers, schema verification and stream completion. Small samples are descriptive only."
+}
